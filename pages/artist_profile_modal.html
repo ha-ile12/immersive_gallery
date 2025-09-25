@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artist Profile - Marina Rodriguez | Immersive Gallery</title>
+    <meta name="description" content="Discover the artistic journey of Marina Rodriguez, acclaimed abstract expressionist featured in major museums worldwide." />
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body class="bg-primary text-text-primary overflow-x-hidden">
+    
+    <!-- Modal Overlay -->
+    <div class="modal-overlay fixed inset-0 bg-primary bg-opacity-95 backdrop-blur-sm z-50">
+        
+        <!-- Close Button -->
+        <button onclick="closeModal()" class="fixed top-8 right-8 z-60 w-12 h-12 bg-surface rounded-full flex items-center justify-center text-text-secondary hover:text-accent hover:bg-accent hover:bg-opacity-10 transition-all duration-300">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+
+        <!-- Modal Content -->
+        <div class="relative min-h-screen overflow-y-auto">
+            
+            <!-- Hero Section with Portrait -->
+            <section class="relative h-screen flex items-center justify-center overflow-hidden">
+                <!-- Background Portrait -->
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Marina Rodriguez Portrait" class="w-full h-full object-cover" loading="eager" onerror="this.src='https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                    <div class="absolute inset-0 bg-gradient-to-r from-black-90 via-black-25 to-black-90"></div>
+                </div>
+
+                <!-- Hero Content -->
+                <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+                    <div class="animate-fade-in">
+                        <!-- Artist Badges -->
+                        <div class="flex flex-wrap justify-center gap-3 mb-8">
+                            <span class="bg-accent text-primary px-4 py-2 rounded-sm text-sm font-mono">Museum Featured</span>
+                            <span class="bg-surface text-accent px-4 py-2 rounded-sm text-sm font-mono">Award Winner</span>
+                            <span class="bg-surface text-accent px-4 py-2 rounded-sm text-sm font-mono">International</span>
+                        </div>
+
+                        <h1 class="font-playfair text-6xl md:text-8xl font-bold mb-4">
+                            Marina Rodriguez
+                        </h1>
+                        <p class="text-2xl text-accent mb-6 font-inter">Abstract Expressionist</p>
+                        <p class="text-lg text-text-secondary max-w-2xl mx-auto leading-relaxed mb-8">
+                            Renowned for her ethereal compositions that bridge the gap between traditional painting 
+                            techniques and contemporary digital expression, creating immersive experiences that 
+                            challenge perception and evoke deep emotional responses.
+                        </p>
+
+                        <!-- Quick Stats -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-2xl mx-auto">
+                            <div class="text-center">
+                                <div class="text-3xl font-playfair font-bold text-accent">15+</div>
+                                <div class="text-sm text-text-secondary">Years Active</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-playfair font-bold text-accent">200+</div>
+                                <div class="text-sm text-text-secondary">Works Created</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-playfair font-bold text-accent">25</div>
+                                <div class="text-sm text-text-secondary">Exhibitions</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-playfair font-bold text-accent">8</div>
+                                <div class="text-sm text-text-secondary">Awards</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scroll Indicator -->
+                <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+                    <div class="w-6 h-10 border-2 border-accent rounded-full flex justify-center">
+                        <div class="w-1 h-3 bg-accent rounded-full mt-2 animate-pulse"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Biography Section -->
+            <section class="py-20 bg-gradient-to-b from-primary to-secondary">
+                <div class="max-w-gallery mx-auto px-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                        <!-- Biography Content -->
+                        <div>
+                            <h2 class="font-playfair text-4xl font-bold mb-8">Artistic Journey</h2>
+                            <div class="space-y-6 text-text-secondary">
+                                <p class="text-lg leading-relaxed">
+                                    Marina Rodriguez's artistic evolution began in the vibrant art scene of Barcelona, 
+                                    where she first discovered her passion for abstract expression during her studies 
+                                    at the prestigious Escola Massana. Her early works explored the intersection of 
+                                    traditional Spanish artistic heritage with contemporary global movements.
+                                </p>
+                                <p class="leading-relaxed">
+                                    After completing her MFA at the Royal College of Art in London, Rodriguez developed 
+                                    her signature technique of layering translucent pigments with digital elements, 
+                                    creating what critics have described as "ethereal depth that transcends the canvas." 
+                                    Her breakthrough came with the 2018 series "Liminal Spaces," which was acquired by 
+                                    the Tate Modern for their permanent collection.
+                                </p>
+                                <p class="leading-relaxed">
+                                    Rodriguez's work has been featured in major exhibitions across Europe and North America, 
+                                    including solo shows at the Guggenheim Bilbao and the Museum of Contemporary Art in Los Angeles. 
+                                    Her pieces are held in private collections of notable figures including tech entrepreneurs, 
+                                    film directors, and fellow artists who appreciate her unique vision.
+                                </p>
+                            </div>
+
+                            <!-- Philosophy Quote -->
+                            <div class="mt-12 p-8 bg-surface rounded-sm border-l-4 border-accent">
+                                <blockquote class="text-xl font-playfair italic text-text-primary mb-4">
+                                    "Art should not merely decorate space—it should transform it, 
+                                    creating portals to emotional landscapes that exist beyond our physical reality."
+                                </blockquote>
+                                <cite class="text-accent font-mono text-sm">— Marina Rodriguez, 2023</cite>
+                            </div>
+                        </div>
+
+                        <!-- Studio Image & Video -->
+                        <div class="space-y-8">
+                            <!-- Studio Photo -->
+                            <div class="relative group cursor-pointer" onclick="openVideoModal()">
+                                <img src="https://images.pexels.com/photos/1266808/pexels-photo-1266808.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Marina Rodriguez Studio" class="w-full h-80 object-cover rounded-sm" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2017/08/30/01/05/milky-way-2695569_1280.jpg'; this.onerror=null;" />
+                                <div class="absolute inset-0 bg-black-25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center rounded-sm">
+                                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center">
+                                        <svg class="w-8 h-8 text-primary ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="absolute bottom-4 left-4 text-white">
+                                    <p class="font-playfair text-lg font-bold">Studio Tour</p>
+                                    <p class="text-sm text-text-secondary">Behind the Creative Process</p>
+                                </div>
+                            </div>
+
+                            <!-- Process Images -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <img src="https://images.pixabay.com/photo/2017/08/30/01/05/milky-way-2695569_1280.jpg" alt="Creative Process" class="w-full h-40 object-cover rounded-sm" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3'; this.onerror=null;" />
+                                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Technique Detail" class="w-full h-40 object-cover rounded-sm" loading="lazy" onerror="this.src='https://images.pexels.com/photos/1266808/pexels-photo-1266808.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Achievements & Recognition -->
+            <section class="py-20 bg-secondary">
+                <div class="max-w-gallery mx-auto px-6">
+                    <h2 class="font-playfair text-4xl font-bold text-center mb-16">Recognition & Achievements</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Awards -->
+                        <div class="bg-surface rounded-sm p-8">
+                            <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center mb-6">
+                                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-playfair text-xl font-bold mb-4">Awards</h3>
+                            <ul class="space-y-2 text-text-secondary">
+                                <li>• International Contemporary Art Prize (2023)</li>
+                                <li>• European Emerging Artist Award (2021)</li>
+                                <li>• Barcelona Art Foundation Grant (2020)</li>
+                                <li>• Royal College of Art Excellence Award (2019)</li>
+                            </ul>
+                        </div>
+
+                        <!-- Museum Collections -->
+                        <div class="bg-surface rounded-sm p-8">
+                            <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center mb-6">
+                                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 3L2 12h3v8h14v-8h3L12 3zm0 2.5L18.5 12H17v6H7v-6H5.5L12 5.5z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-playfair text-xl font-bold mb-4">Museum Collections</h3>
+                            <ul class="space-y-2 text-text-secondary">
+                                <li>• Tate Modern, London</li>
+                                <li>• MOCA, Los Angeles</li>
+                                <li>• Guggenheim Bilbao</li>
+                                <li>• Centre Pompidou, Paris</li>
+                            </ul>
+                        </div>
+
+                        <!-- Press Coverage -->
+                        <div class="bg-surface rounded-sm p-8">
+                            <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center mb-6">
+                                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-playfair text-xl font-bold mb-4">Press Coverage</h3>
+                            <ul class="space-y-2 text-text-secondary">
+                                <li>• Artforum International</li>
+                                <li>• ARTnews Magazine</li>
+                                <li>• Frieze Magazine</li>
+                                <li>• Art in America</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Portfolio Gallery -->
+            <section class="py-20 bg-gradient-to-b from-secondary to-primary">
+                <div class="max-w-gallery mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="font-playfair text-4xl font-bold mb-6">Available Works</h2>
+                        <p class="text-text-secondary text-lg max-w-2xl mx-auto">
+                            Discover Marina's latest collection of available pieces, each representing 
+                            a unique exploration of abstract expressionism and digital innovation.
+                        </p>
+                    </div>
+
+                    <!-- Masonry Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Artwork 1 -->
+                        <div class="group cursor-pointer" onclick="openArtworkDetail('ethereal-depths')">
+                            <div class="artwork-frame relative overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Ethereal Depths" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='https://images.pexels.com/photos/1266808/pexels-photo-1266808.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                                <div class="absolute inset-0 bg-black-25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                                    <div class="p-6 text-white w-full">
+                                        <h3 class="font-playfair text-xl font-bold mb-2">Ethereal Depths</h3>
+                                        <p class="text-sm text-text-secondary mb-3">Mixed Media on Canvas • 48" x 36"</p>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-accent font-mono text-lg">$3,200</span>
+                                            <span class="bg-success text-white px-3 py-1 rounded-sm text-xs">Available</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Artwork 2 -->
+                        <div class="group cursor-pointer" onclick="openArtworkDetail('liminal-space-ii')">
+                            <div class="artwork-frame relative overflow-hidden">
+                                <img src="https://images.pexels.com/photos/1266808/pexels-photo-1266808.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Liminal Space II" class="w-full h-96 object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2017/08/30/01/05/milky-way-2695569_1280.jpg'; this.onerror=null;" />
+                                <div class="absolute inset-0 bg-black-25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                                    <div class="p-6 text-white w-full">
+                                        <h3 class="font-playfair text-xl font-bold mb-2">Liminal Space II</h3>
+                                        <p class="text-sm text-text-secondary mb-3">Digital Mixed Media • 60" x 40"</p>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-accent font-mono text-lg">$4,800</span>
+                                            <span class="bg-warning text-white px-3 py-1 rounded-sm text-xs">Reserved</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Artwork 3 -->
+                        <div class="group cursor-pointer" onclick="openArtworkDetail('transcendent-forms')">
+                            <div class="artwork-frame relative overflow-hidden">
+                                <img src="https://images.pixabay.com/photo/2017/08/30/01/05/milky-way-2695569_1280.jpg" alt="Transcendent Forms" class="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3'; this.onerror=null;" />
+                                <div class="absolute inset-0 bg-black-25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                                    <div class="p-6 text-white w-full">
+                                        <h3 class="font-playfair text-xl font-bold mb-2">Transcendent Forms</h3>
+                                        <p class="text-sm text-text-secondary mb-3">Acrylic on Canvas • 36" x 48"</p>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-accent font-mono text-lg">$2,900</span>
+                                            <span class="bg-success text-white px-3 py-1 rounded-sm text-xs">Available</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Artwork 4 -->
+                        <div class="group cursor-pointer" onclick="openArtworkDetail('quantum-resonance')">
+                            <div class="artwork-frame relative overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Quantum Resonance" class="w-full h-88 object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='https://images.pexels.com/photos/1266808/pexels-photo-1266808.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                                <div class="absolute inset-0 bg-black-25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                                    <div class="p-6 text-white w-full">
+                                        <h3 class="font-playfair text-xl font-bold mb-2">Quantum Resonance</h3>
+                                        <p class="text-sm text-text-secondary mb-3">Mixed Media • 72" x 48"</p>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-accent font-mono text-lg">$6,500</span>
+                                            <span class="bg-success text-white px-3 py-1 rounded-sm text-xs">Available</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Artwork 5 -->
+                        <div class="group cursor-pointer" onclick="openArtworkDetail('infinite-horizon')">
+                            <div class="artwork-frame relative overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Infinite Horizon" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2017/08/30/01/05/milky-way-2695569_1280.jpg'; this.onerror=null;" />
+                                <div class="absolute inset-0 bg-black-25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                                    <div class="p-6 text-white w-full">
+                                        <h3 class="font-playfair text-xl font-bold mb-2">Infinite Horizon</h3>
+                                        <p class="text-sm text-text-secondary mb-3">Oil on Canvas • 40" x 30"</p>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-accent font-mono text-lg">$3,800</span>
+                                            <span class="bg-success text-white px-3 py-1 rounded-sm text-xs">Available</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Artwork 6 -->
+                        <div class="group cursor-pointer" onclick="openArtworkDetail('digital-dreams')">
+                            <div class="artwork-frame relative overflow-hidden">
+                                <img src="https://images.pexels.com/photos/1266808/pexels-photo-1266808.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Digital Dreams" class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3'; this.onerror=null;" />
+                                <div class="absolute inset-0 bg-black-25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                                    <div class="p-6 text-white w-full">
+                                        <h3 class="font-playfair text-xl font-bold mb-2">Digital Dreams</h3>
+                                        <p class="text-sm text-text-secondary mb-3">Digital Art Print • 24" x 36"</p>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-accent font-mono text-lg">$1,200</span>
+                                            <span class="bg-success text-white px-3 py-1 rounded-sm text-xs">Available</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-12">
+                        <button onclick="openModal('collection_category_modal.html')" class="btn-primary mr-4">
+                            View All Works
+                        </button>
+                        <button onclick="openModal('contact_commission_modal.html')" class="btn-secondary">
+                            Commission Artwork
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Social Proof & Testimonials -->
+            <section class="py-20 bg-secondary">
+                <div class="max-w-gallery mx-auto px-6">
+                    <h2 class="font-playfair text-4xl font-bold text-center mb-16">What Collectors Say</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Testimonial 1 -->
+                        <div class="bg-surface rounded-sm p-8">
+                            <div class="flex items-center mb-6">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616c6d4e6b8?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Sarah Chen" class="w-12 h-12 rounded-full object-cover mr-4" loading="lazy" onerror="this.src='https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                                <div>
+                                    <h4 class="font-playfair font-bold">Sarah Chen</h4>
+                                    <p class="text-text-secondary text-sm">Private Collector</p>
+                                </div>
+                            </div>
+                            <blockquote class="text-text-secondary italic mb-4">
+                                "Marina's work transforms any space it inhabits. Her 'Ethereal Depths' piece 
+                                has become the centerpiece of our collection, constantly revealing new layers 
+                                of meaning and beauty."
+                            </blockquote>
+                            <div class="flex text-accent">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="bg-surface rounded-sm p-8">
+                            <div class="flex items-center mb-6">
+                                <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Michael Thompson" class="w-12 h-12 rounded-full object-cover mr-4" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2016/11/21/12/42/beard-1845166_1280.jpg'; this.onerror=null;" />
+                                <div>
+                                    <h4 class="font-playfair font-bold">Michael Thompson</h4>
+                                    <p class="text-text-secondary text-sm">Gallery Director</p>
+                                </div>
+                            </div>
+                            <blockquote class="text-text-secondary italic mb-4">
+                                "Rodriguez represents the future of contemporary art. Her ability to merge 
+                                traditional techniques with digital innovation creates truly unique pieces 
+                                that speak to both established and emerging collectors."
+                            </blockquote>
+                            <div class="flex text-accent">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                        </div>
+
+                        <!-- Press Quote -->
+                        <div class="bg-surface rounded-sm p-8">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-playfair font-bold">Artforum International</h4>
+                                    <p class="text-text-secondary text-sm">Art Publication</p>
+                                </div>
+                            </div>
+                            <blockquote class="text-text-secondary italic mb-4">
+                                "Rodriguez's latest series demonstrates a mature artistic vision that 
+                                successfully bridges the gap between traditional painting and digital art, 
+                                creating works of remarkable depth and emotional resonance."
+                            </blockquote>
+                            <p class="text-accent text-sm font-mono">Featured Review, December 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact & Commission Section -->
+            <section class="py-20 bg-gradient-to-b from-secondary to-primary">
+                <div class="max-w-4xl mx-auto px-6 text-center">
+                    <h2 class="font-playfair text-4xl font-bold mb-8">Connect with Marina</h2>
+                    <p class="text-text-secondary text-lg mb-12 max-w-2xl mx-auto">
+                        Interested in acquiring a piece or commissioning custom artwork? 
+                        Marina accepts a limited number of commissions each year for collectors 
+                        who appreciate her unique artistic vision.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                        <!-- Private Viewing -->
+                        <div class="bg-surface rounded-sm p-8 text-center">
+                            <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
+                                <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-playfair text-xl font-bold mb-4">Private Viewing</h3>
+                            <p class="text-text-secondary mb-6">Schedule an exclusive viewing of available works in Marina's studio</p>
+                            <button onclick="openModal('contact_commission_modal.html')" class="btn-secondary w-full">
+                                Request Viewing
+                            </button>
+                        </div>
+
+                        <!-- Commission -->
+                        <div class="bg-surface rounded-sm p-8 text-center">
+                            <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
+                                <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-playfair text-xl font-bold mb-4">Custom Commission</h3>
+                            <p class="text-text-secondary mb-6">Collaborate with Marina to create a unique piece for your collection</p>
+                            <button onclick="openModal('contact_commission_modal.html')" class="btn-primary w-full">
+                                Inquire Now
+                            </button>
+                        </div>
+
+                        <!-- Collector Services -->
+                        <div class="bg-surface rounded-sm p-8 text-center">
+                            <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
+                                <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-playfair text-xl font-bold mb-4">Collector Services</h3>
+                            <p class="text-text-secondary mb-6">Authentication, provenance documentation, and installation guidance</p>
+                            <button onclick="openModal('contact_commission_modal.html')" class="btn-secondary w-full">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Links -->
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button onclick="window.location.href='homepage_cinematic_gallery_experience.html'" class="btn-secondary">
+                            ← Back to Gallery
+                        </button>
+                        <button onclick="window.location.href='collection_category_modal.html'" class="btn-primary">
+                            Explore Collections
+                        </button>
+                        <button onclick="window.location.href='event_detail_modal.html'" class="btn-secondary">
+                            View Exhibitions
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Close modal functionality
+        function closeModal() {
+            window.location.href = 'homepage_cinematic_gallery_experience.html';
+        }
+
+        // Open other modals
+        function openModal(modalUrl) {
+            window.location.href = modalUrl;
+        }
+
+        // Open artwork detail
+        function openArtworkDetail(artworkId) {
+            window.location.href = 'artwork_detail_modal.html';
+        }
+
+        // Video modal functionality
+        function openVideoModal() {
+            // In a real application, this would open a video player modal
+            alert('Studio tour video would play here');
+        }
+
+        // Smooth scrolling for internal links
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add entrance animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe elements for animation
+            const animatedElements = document.querySelectorAll('.group, .bg-surface');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+
+            // Handle escape key to close modal
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+        });
+
+        // Portfolio masonry layout adjustment
+        function adjustMasonryLayout() {
+            const portfolioItems = document.querySelectorAll('.group');
+            portfolioItems.forEach((item, index) => {
+                // Add staggered animation delays
+                item.style.animationDelay = `${index * 0.1}s`;
+            });
+        }
+
+        // Initialize on load
+        window.addEventListener('load', adjustMasonryLayout);
+    </script>
+</body>
+</html>

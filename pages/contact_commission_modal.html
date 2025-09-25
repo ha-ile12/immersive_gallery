@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact & Commission - Immersive Gallery</title>
+    <meta name="description" content="Connect with our curators for custom commissions, private viewings, and personalized art acquisition services." />
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body class="bg-primary text-text-primary overflow-hidden">
+    
+    <!-- Modal Overlay -->
+    <div class="modal-overlay fixed inset-0 bg-primary bg-opacity-95 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <!-- Particle Background -->
+        <div class="absolute inset-0 opacity-20">
+            <div class="particle-bg w-full h-full relative">
+                <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-accent rounded-full animate-pulse"></div>
+                <div class="absolute top-3/4 right-1/3 w-1 h-1 bg-accent-light rounded-full animate-pulse delay-1000"></div>
+                <div class="absolute bottom-1/4 left-1/2 w-3 h-3 bg-accent rounded-full animate-pulse delay-500"></div>
+                <div class="absolute top-1/2 right-1/4 w-1 h-1 bg-accent-light rounded-full animate-pulse delay-1500"></div>
+                <div class="absolute top-1/3 left-3/4 w-2 h-2 bg-accent rounded-full animate-pulse delay-2000"></div>
+            </div>
+        </div>
+
+        <!-- Modal Container -->
+        <div class="relative bg-surface rounded-sm max-w-4xl w-full max-h-screen overflow-y-auto shadow-gallery-modal animate-modal-appear">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-6 right-6 z-10 w-10 h-10 bg-primary rounded-full flex items-center justify-center hover:bg-accent hover:text-primary transition-all duration-300 group">
+                <svg class="w-5 h-5 transition-transform duration-300 group-hover:rotate-90" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                </svg>
+            </button>
+
+            <!-- Header Section -->
+            <div class="relative p-8 pb-0">
+                <div class="text-center mb-8">
+                    <h1 class="font-playfair text-4xl md:text-5xl font-bold mb-4">
+                        Connect with Our
+                        <span class="text-accent">Curators</span>
+                    </h1>
+                    <p class="text-text-secondary text-lg max-w-2xl mx-auto">
+                        Whether you're seeking a custom commission, private viewing, or personalized art acquisition services, 
+                        our expert team is here to guide your artistic journey.
+                    </p>
+                </div>
+
+                <!-- Service Type Selector -->
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                    <button onclick="selectService('commission')" class="service-tab active bg-accent text-primary px-6 py-3 rounded-sm font-medium transition-all duration-300 hover:bg-accent-light">
+                        Custom Commission
+                    </button>
+                    <button onclick="selectService('viewing')" class="service-tab bg-primary text-accent border border-accent px-6 py-3 rounded-sm font-medium transition-all duration-300 hover:bg-accent hover:text-primary">
+                        Private Viewing
+                    </button>
+                    <button onclick="selectService('consultation')" class="service-tab bg-primary text-accent border border-accent px-6 py-3 rounded-sm font-medium transition-all duration-300 hover:bg-accent hover:text-primary">
+                        Art Consultation
+                    </button>
+                    <button onclick="selectService('general')" class="service-tab bg-primary text-accent border border-accent px-6 py-3 rounded-sm font-medium transition-all duration-300 hover:bg-accent hover:text-primary">
+                        General Inquiry
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 p-8">
+                <!-- Contact Form Section -->
+                <div class="order-2 lg:order-1">
+                    <!-- Commission Form -->
+                    <form id="commission-form" class="service-form space-y-6" onsubmit="handleFormSubmission(event, 'commission')">
+                        <div class="mb-6">
+                            <h3 class="font-playfair text-2xl font-bold mb-2">Custom Commission Request</h3>
+                            <p class="text-text-secondary text-sm">Work directly with our featured artists to create your perfect piece</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="commission-name" class="block text-sm font-medium text-text-secondary mb-2">Full Name *</label>
+                                <input type="text" id="commission-name" name="name" required class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300" />
+                            </div>
+                            <div>
+                                <label for="commission-email" class="block text-sm font-medium text-text-secondary mb-2">Email Address *</label>
+                                <input type="email" id="commission-email" name="email" required class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300" />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="commission-phone" class="block text-sm font-medium text-text-secondary mb-2">Phone Number</label>
+                                <input type="tel" id="commission-phone" name="phone" class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300" />
+                            </div>
+                            <div>
+                                <label for="commission-budget" class="block text-sm font-medium text-text-secondary mb-2">Budget Range *</label>
+                                <select id="commission-budget" name="budget" required class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300">
+                                    <option value>Select budget range</option>
+                                    <option value="under-5k">Under $5,000</option>
+                                    <option value="5k-15k">$5,000 - $15,000</option>
+                                    <option value="15k-50k">$15,000 - $50,000</option>
+                                    <option value="50k-plus">$50,000+</option>
+                                    <option value="discuss">Prefer to discuss</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="commission-medium" class="block text-sm font-medium text-text-secondary mb-2">Preferred Medium</label>
+                                <select id="commission-medium" name="medium" class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300">
+                                    <option value>Any medium</option>
+                                    <option value="painting">Painting</option>
+                                    <option value="photography">Photography</option>
+                                    <option value="sculpture">Sculpture</option>
+                                    <option value="digital">Digital Art</option>
+                                    <option value="mixed">Mixed Media</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="commission-timeline" class="block text-sm font-medium text-text-secondary mb-2">Timeline</label>
+                                <select id="commission-timeline" name="timeline" class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300">
+                                    <option value>No specific timeline</option>
+                                    <option value="1-3-months">1-3 months</option>
+                                    <option value="3-6-months">3-6 months</option>
+                                    <option value="6-12-months">6-12 months</option>
+                                    <option value="flexible">Flexible</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="commission-description" class="block text-sm font-medium text-text-secondary mb-2">Project Description *</label>
+                            <textarea id="commission-description" name="description" rows="4" required placeholder="Describe your vision, preferred style, dimensions, and any specific requirements..." class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300 resize-none"></textarea>
+                        </div>
+
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" id="commission-ar" name="ar_preview" class="w-4 h-4 text-accent bg-primary border border-white-10 rounded focus:ring-accent focus:ring-2" />
+                            <label for="commission-ar" class="text-sm text-text-secondary">
+                                I'm interested in AR preview options for the commissioned work
+                            </label>
+                        </div>
+
+                        <button type="submit" class="w-full btn-primary">
+                            Submit Commission Request
+                        </button>
+                    </form>
+
+                    <!-- Private Viewing Form -->
+                    <form id="viewing-form" class="service-form hidden space-y-6" onsubmit="handleFormSubmission(event, 'viewing')">
+                        <div class="mb-6">
+                            <h3 class="font-playfair text-2xl font-bold mb-2">Private Viewing Request</h3>
+                            <p class="text-text-secondary text-sm">Schedule an exclusive viewing experience with our curator</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="viewing-name" class="block text-sm font-medium text-text-secondary mb-2">Full Name *</label>
+                                <input type="text" id="viewing-name" name="name" required class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300" />
+                            </div>
+                            <div>
+                                <label for="viewing-email" class="block text-sm font-medium text-text-secondary mb-2">Email Address *</label>
+                                <input type="email" id="viewing-email" name="email" required class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300" />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="viewing-phone" class="block text-sm font-medium text-text-secondary mb-2">Phone Number *</label>
+                                <input type="tel" id="viewing-phone" name="phone" required class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300" />
+                            </div>
+                            <div>
+                                <label for="viewing-guests" class="block text-sm font-medium text-text-secondary mb-2">Number of Guests</label>
+                                <select id="viewing-guests" name="guests" class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300">
+                                    <option value="1">Just me</option>
+                                    <option value="2">2 people</option>
+                                    <option value="3-5">3-5 people</option>
+                                    <option value="6-10">6-10 people</option>
+                                    <option value="10+">More than 10</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="viewing-date" class="block text-sm font-medium text-text-secondary mb-2">Preferred Date *</label>
+                                <input type="date" id="viewing-date" name="date" required class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300" />
+                            </div>
+                            <div>
+                                <label for="viewing-time" class="block text-sm font-medium text-text-secondary mb-2">Preferred Time *</label>
+                                <select id="viewing-time" name="time" required class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300">
+                                    <option value>Select time</option>
+                                    <option value="morning">Morning (9:00 AM - 12:00 PM)</option>
+                                    <option value="afternoon">Afternoon (12:00 PM - 5:00 PM)</option>
+                                    <option value="evening">Evening (5:00 PM - 8:00 PM)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="viewing-interest" class="block text-sm font-medium text-text-secondary mb-2">Areas of Interest</label>
+                            <div class="grid grid-cols-2 gap-3 mt-2">
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="interests" value="photography" class="w-4 h-4 text-accent bg-primary border border-white-10 rounded focus:ring-accent focus:ring-2" />
+                                    <span class="text-sm">Photography</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="interests" value="abstract" class="w-4 h-4 text-accent bg-primary border border-white-10 rounded focus:ring-accent focus:ring-2" />
+                                    <span class="text-sm">Abstract Art</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="interests" value="digital" class="w-4 h-4 text-accent bg-primary border border-white-10 rounded focus:ring-accent focus:ring-2" />
+                                    <span class="text-sm">Digital Art</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="interests" value="sculpture" class="w-4 h-4 text-accent bg-primary border border-white-10 rounded focus:ring-accent focus:ring-2" />
+                                    <span class="text-sm">Sculptures</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="viewing-notes" class="block text-sm font-medium text-text-secondary mb-2">Special Requests or Notes</label>
+                            <textarea id="viewing-notes" name="notes" rows="3" placeholder="Any specific artworks you'd like to see, accessibility needs, or other requests..." class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300 resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full btn-primary">
+                            Schedule Private Viewing
+                        </button>
+                    </form>
+
+                    <!-- Consultation Form -->
+                    <form id="consultation-form" class="service-form hidden space-y-6" onsubmit="handleFormSubmission(event, 'consultation')">
+                        <div class="mb-6">
+                            <h3 class="font-playfair text-2xl font-bold mb-2">Art Consultation</h3>
+                            <p class="text-text-secondary text-sm">Expert guidance for building your collection or investment portfolio</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="consultation-name" class="block text-sm font-medium text-text-secondary mb-2">Full Name *</label>
+                                <input type="text" id="consultation-name" name="name" required class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300" />
+                            </div>
+                            <div>
+                                <label for="consultation-email" class="block text-sm font-medium text-text-secondary mb-2">Email Address *</label>
+                                <input type="email" id="consultation-email" name="email" required class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="consultation-type" class="block text-sm font-medium text-text-secondary mb-2">Consultation Type *</label>
+                            <select id="consultation-type" name="type" required class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300">
+                                <option value>Select consultation type</option>
+                                <option value="collection-building">Collection Building</option>
+                                <option value="investment-advice">Investment Advice</option>
+                                <option value="authentication">Authentication Services</option>
+                                <option value="appraisal">Art Appraisal</option>
+                                <option value="curation">Personal Curation</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="consultation-experience" class="block text-sm font-medium text-text-secondary mb-2">Collecting Experience</label>
+                            <select id="consultation-experience" name="experience" class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300">
+                                <option value>Select experience level</option>
+                                <option value="new">New to collecting</option>
+                                <option value="some">Some experience</option>
+                                <option value="experienced">Experienced collector</option>
+                                <option value="professional">Professional/Institutional</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="consultation-goals" class="block text-sm font-medium text-text-secondary mb-2">Goals & Objectives *</label>
+                            <textarea id="consultation-goals" name="goals" rows="4" required placeholder="Describe your collecting goals, preferred styles, budget considerations, and what you hope to achieve..." class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300 resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full btn-primary">
+                            Request Consultation
+                        </button>
+                    </form>
+
+                    <!-- General Inquiry Form -->
+                    <form id="general-form" class="service-form hidden space-y-6" onsubmit="handleFormSubmission(event, 'general')">
+                        <div class="mb-6">
+                            <h3 class="font-playfair text-2xl font-bold mb-2">General Inquiry</h3>
+                            <p class="text-text-secondary text-sm">Get in touch with any questions about our gallery or services</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="general-name" class="block text-sm font-medium text-text-secondary mb-2">Full Name *</label>
+                                <input type="text" id="general-name" name="name" required class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300" />
+                            </div>
+                            <div>
+                                <label for="general-email" class="block text-sm font-medium text-text-secondary mb-2">Email Address *</label>
+                                <input type="email" id="general-email" name="email" required class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="general-subject" class="block text-sm font-medium text-text-secondary mb-2">Subject *</label>
+                            <input type="text" id="general-subject" name="subject" required class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300" />
+                        </div>
+
+                        <div>
+                            <label for="general-message" class="block text-sm font-medium text-text-secondary mb-2">Message *</label>
+                            <textarea id="general-message" name="message" rows="5" required placeholder="Please share your question or inquiry..." class="w-full px-4 py-3 bg-primary border border-white-10 rounded-sm text-text-primary focus:border-accent focus:outline-none transition-colors duration-300 resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full btn-primary">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Information & Social Proof -->
+                <div class="order-1 lg:order-2">
+                    <!-- Contact Information -->
+                    <div class="bg-primary rounded-sm p-6 mb-6">
+                        <h3 class="font-playfair text-xl font-bold mb-4">Gallery Contact</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-accent rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-text-secondary text-sm">Email</p>
+                                    <a href="mailto:curators@immersivegallery.com" class="text-accent hover:text-accent-light transition-colors duration-300">
+                                        curators@immersivegallery.com
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-accent rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-text-secondary text-sm">Phone</p>
+                                    <a href="tel:+15551234567" class="text-accent hover:text-accent-light transition-colors duration-300">
+                                        +1 (555) 123-4567
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-accent rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-text-secondary text-sm">Location</p>
+                                    <p class="text-text-primary">New York, NY</p>
+                                    <p class="text-text-secondary text-xs">Virtual Worldwide</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-accent rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/>
+                                        <path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-text-secondary text-sm">Hours</p>
+                                    <p class="text-text-primary text-sm">Mon-Fri: 10AM-7PM</p>
+                                    <p class="text-text-primary text-sm">Sat-Sun: 11AM-6PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Calendar Booking -->
+                    <div class="bg-primary rounded-sm p-6 mb-6">
+                        <h3 class="font-playfair text-xl font-bold mb-4">Quick Booking</h3>
+                        <p class="text-text-secondary text-sm mb-4">Schedule a consultation call with our senior curator</p>
+                        <button onclick="openCalendarBooking()" class="w-full bg-accent text-primary px-4 py-3 rounded-sm font-medium hover:bg-accent-light transition-colors duration-300">
+                            Book Consultation Call
+                        </button>
+                    </div>
+
+                    <!-- Curator Credentials -->
+                    <div class="bg-primary rounded-sm p-6 mb-6">
+                        <h3 class="font-playfair text-xl font-bold mb-4">Our Curators</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2787&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Dr. Sarah Mitchell" class="w-12 h-12 rounded-full object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                                <div>
+                                    <p class="font-medium">Dr. Sarah Mitchell</p>
+                                    <p class="text-text-secondary text-sm">Senior Curator • 15+ years</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Marcus Thompson" class="w-12 h-12 rounded-full object-cover" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2016/11/21/12/42/beard-1845166_1280.jpg'; this.onerror=null;" />
+                                <div>
+                                    <p class="font-medium">Marcus Thompson</p>
+                                    <p class="text-text-secondary text-sm">Contemporary Art Specialist</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Collector Testimonials -->
+                    <div class="bg-primary rounded-sm p-6">
+                        <h3 class="font-playfair text-xl font-bold mb-4">What Collectors Say</h3>
+                        <div class="space-y-4">
+                            <blockquote class="border-l-2 border-accent pl-4">
+                                <p class="text-text-secondary text-sm italic mb-2">
+                                    "The personalized consultation helped me build a cohesive collection that perfectly reflects my taste and investment goals."
+                                </p>
+                                <cite class="text-accent text-sm">— Alexandra Chen, Private Collector</cite>
+                            </blockquote>
+                            <blockquote class="border-l-2 border-accent pl-4">
+                                <p class="text-text-secondary text-sm italic mb-2">
+                                    "Their commission process was seamless. The artist they matched me with created exactly what I envisioned."
+                                </p>
+                                <cite class="text-accent text-sm">— Robert Martinez, Art Enthusiast</cite>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security & Privacy Notice -->
+            <div class="px-8 pb-8">
+                <div class="bg-primary rounded-sm p-4 border border-white-10">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M10,17L6,13L7.41,11.59L10,14.17L16.59,7.58L18,9L10,17Z"/>
+                        </svg>
+                        <div>
+                            <p class="text-sm font-medium">Secure & Confidential</p>
+                            <p class="text-text-secondary text-xs">All communications are encrypted and handled with the utmost discretion.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Links (Hidden but functional) -->
+    <div class="hidden">
+        <a href="homepage_cinematic_gallery_experience.html">Home</a>
+        <a href="artwork_detail_modal.html">Artwork Details</a>
+        <a href="artist_profile_modal.html">Artist Profile</a>
+        <a href="collection_category_modal.html">Collections</a>
+        <a href="event_detail_modal.html">Events</a>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Service tab switching
+        function selectService(serviceType) {
+            // Update tab styles
+            document.querySelectorAll('.service-tab').forEach(tab => {
+                tab.classList.remove('bg-accent', 'text-primary');
+                tab.classList.add('bg-primary', 'text-accent', 'border', 'border-accent');
+            });
+            
+            event.target.classList.remove('bg-primary', 'text-accent', 'border', 'border-accent');
+            event.target.classList.add('bg-accent', 'text-primary');
+            
+            // Hide all forms
+            document.querySelectorAll('.service-form').forEach(form => {
+                form.classList.add('hidden');
+            });
+            
+            // Show selected form
+            document.getElementById(`${serviceType}-form`).classList.remove('hidden');
+        }
+
+        // Form submission handler
+        function handleFormSubmission(event, formType) {
+            event.preventDefault();
+            
+            // Simulate form processing
+            const submitButton = event.target.querySelector('button[type="submit"]');
+            const originalText = submitButton.textContent;
+            
+            submitButton.textContent = 'Processing...';
+            submitButton.disabled = true;
+            
+            setTimeout(() => {
+                alert(`Thank you! Your ${formType} request has been submitted. We'll contact you within 24 hours.`);
+                event.target.reset();
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+            }, 2000);
+        }
+
+        // Calendar booking
+        function openCalendarBooking() {
+            alert('Calendar booking system would open here. In a real application, this would integrate with a scheduling service like Calendly.');
+        }
+
+        // Close modal
+        function closeModal() {
+            // In a real application, this would close the modal
+            // For now, navigate back to homepage
+            window.location.href = 'homepage_cinematic_gallery_experience.html';
+        }
+
+        // Initialize modal
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add entrance animation
+            const modalContainer = document.querySelector('.modal-overlay > div');
+            modalContainer.style.opacity = '0';
+            modalContainer.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                modalContainer.style.transition = 'all 400ms ease-out';
+                modalContainer.style.opacity = '1';
+                modalContainer.style.transform = 'scale(1)';
+            }, 100);
+
+            // Set minimum date for viewing requests to today
+            const dateInput = document.getElementById('viewing-date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.min = today;
+            }
+
+            // Handle escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+
+            // Handle backdrop click
+            document.querySelector('.modal-overlay').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+        });
+
+        // Form validation enhancements
+        function validateForm(form) {
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('border-error');
+                    isValid = false;
+                } else {
+                    field.classList.remove('border-error');
+                }
+            });
+            
+            return isValid;
+        }
+
+        // Add real-time validation
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    if (this.hasAttribute('required') && !this.value.trim()) {
+                        this.classList.add('border-error');
+                    } else {
+                        this.classList.remove('border-error');
+                    }
+                });
+                
+                input.addEventListener('input', function() {
+                    if (this.classList.contains('border-error') && this.value.trim()) {
+                        this.classList.remove('border-error');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
